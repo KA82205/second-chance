@@ -32,24 +32,39 @@ table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.35}th,td{
 .cut{z-index:1;top:24px;left:calc(var(--lab) + (100% - var(--lab))*var(--cut)/100);border-left:2px dashed var(--ink)}.cut b{position:absolute;bottom:100%;left:0;translate:-50% 0;white-space:nowrap;font-size:16px;line-height:24px}
 .bars label{display:block;margin-left:var(--lab)}.bars input{display:block;width:calc(100% + 28px);margin:4px 0 0 -14px;height:44px;accent-color:var(--stay);cursor:ew-resize}
 .bars figcaption{margin-left:var(--lab);font-size:17px;line-height:1.4;min-height:2.8em}
+/* estimate against result */
+.aim{--lab:9.6rem;margin:18px 0 0!important;max-width:44rem}.aim .key{margin:0 0 6px var(--lab);position:relative}.aim .key i{position:static;translate:none}.aim .far{margin-left:auto}
+.aim .plot{padding:0}.aim .plot li{grid-template-columns:var(--lab) minmax(0,1fr) 2.6rem;height:30px}.aim .plot li>em{font:600 16px/30px Jost,Futura,sans-serif;font-variant-numeric:tabular-nums;text-align:right}
+.aim .run i{top:50%;translate:-50% -50%;height:auto}.aim .run .line{height:3px;border-radius:2px;background:light-dark(#b9a9cf,#6a5590);translate:0 -50%}
+.aim .ring,.aim .run .ring{width:14px;height:14px;border-radius:50%;background:var(--paper);box-shadow:inset 0 0 0 3px var(--ink)}.aim .dot,.aim .run .dot{width:14px;height:14px;border-radius:50%;box-shadow:0 0 0 2px var(--paper)}
+.half{position:absolute;top:0;bottom:1.7em;left:calc(var(--lab) + (100% - var(--lab) - 2.6rem)*var(--half)/100);border-left:2px dashed var(--ink);opacity:.55}
+.ticks{position:relative;height:1.7em;margin:0 2.6rem 0 var(--lab)!important;max-width:none;font-size:15px;opacity:.85}.ticks span{position:absolute;top:3px;translate:-50% 0}.aim figcaption{margin-left:var(--lab);font-size:17px;line-height:1.4}
+.short{max-width:44rem}.short td{font-variant-numeric:tabular-nums}
 .odds td:nth-child(n+3){white-space:nowrap}main .full{display:block}.full h2{margin-bottom:6px}.full table{margin-top:18px}.all .on{font-weight:700;box-shadow:inset 0 0 0 99px light-dark(#fff3c4,#3a2c0c)}.all td,.all th{padding-left:8px;padding-right:10px}
-@media(max-width:760px){main .wrap{grid-template-columns:minmax(0,1fr)}.bars{--lab:7.1rem}.bars figcaption{margin-left:0}
+/* the wide tables: one card for each election where the columns do not fit */
+@media(max-width:1000px){
   .all thead{display:none}.all,.all tbody,.all tr,.all td{display:block}.all tr{padding:14px 0;border-bottom:2px solid var(--rule)}.all th,.all td{border:0;padding:3px 8px}.all th{display:block;font:400 26px/1.2 Shrikhand,Georgia,serif}.all td{display:grid;grid-template-columns:9.4rem minmax(0,1fr);gap:0 10px}.all td::before{content:attr(data-h);opacity:.8;font-weight:400}
+  .asif thead{display:none}.asif,.asif tbody,.asif tr,.asif td{display:block}.asif tr{padding:12px 0;border-bottom:1px solid var(--rule)}.asif th,.asif td{border:0;padding:2px 0}.asif th{display:block;font-size:19px}.asif td{display:grid;grid-template-columns:7.6rem minmax(0,1fr);gap:0 10px}.asif td::before{content:attr(data-h);opacity:.8}}
+@media(min-width:620px) and (max-width:1000px){.all tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 36px}}
+@media(max-width:760px){main .wrap{grid-template-columns:minmax(0,1fr)}.bars,.aim{--lab:7.1rem}.bars figcaption,.aim figcaption{margin-left:0}.aim .key{margin-left:0}
   .odds thead{display:none}.odds tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:12px 0;border-bottom:1px solid var(--rule)}.odds th,.odds td{border:0;padding:0}.odds th{grid-column:1/-1}.odds td:nth-child(2){grid-column:1/-1}}
+@media(max-width:340px){.bars,.aim{--lab:6.5rem}.who{font-size:15px}.short th,.short td{padding-right:7px}}
 </style>
 </head>
 <body>
 <header class="hero"><nav class="top"><a href="./">Second Chance</a><a href="methodology.html" aria-current="page">Methodology</a></nav>
-  <div class="in"><h1>Methodology</h1><p class="lead">Every rule, number and test behind the 2028 call.</p></div></header>
+  <div class="in"><h1>Methodology</h1><p class="lead">Every rule, number and test behind the 2028 forecast.</p></div></header>
 <main>
-<section><div class="wrap"><h2>The rule</h2><div class="say">
-  <p>The model says whether the party in the White House keeps it. The questions are asked in order, and the first one that settles it decides. Nothing is added up or weighted.</p>
+<section><div class="wrap"><h2>Who wins</h2><div class="say">
+  <p>There are two parts. Three questions say who wins. A formula says how close the vote should be, and the chances come from that.</p>
+  <p>The questions are asked in order, and the first one that settles it decides. Nothing is added up or weighted.</p>
   <ol>
     <li><b>Did the president's own party try to replace him?</b> Yes if he was denied the nomination, quit under pressure from his party, or got under two-thirds of the delegates at its convention. Then the party loses, and nothing else is asked.</li>
     <li><b>Is he on the November ballot?</b> This counts for neither side. It picks the last question.</li>
     <li><b>If he is: did output per person grow more than {{richer}}%?</b> That's the election year's average against the midterm year's, after inflation. If it did, he stays. If not, he loses.<br><b>If he isn't: did his party lose {{line}} or more House seats in the midterm?</b> That's its seats just before the midterm against just after. If it did, the party loses. If not, it stays.</li>
   </ol>
   <p>For 2028: {{us}} didn't try to replace Donald Trump. He can't be on the ballot, because the Constitution stops at two terms. {{us}} went from {{before}} House seats to {{after}}. So the rule says they lose.</p>
+  <table class="odds"><thead><tr><th scope="col">Where an election lands</th><th scope="col">Since {{since}}</th><th scope="col">What happened</th></tr></thead><tbody>{{places}}</tbody></table>
 </div></div></section>
 <section><div class="wrap"><h2>When a party tries to replace its president</h2><div class="say">
   <p>{{replaced_w}} presidents since {{since}}. Their party lost the White House every time.</p>
@@ -72,25 +87,51 @@ table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.35}th,td{
   {{bars_line}}
   <p>Any growth line from {{glo}}% to {{ghi}}% works, and any seat line from {{slo}} to {{shi}}. Each end of each gap rests on one election: 1992 and 2012 for growth, 1988 and 2016 for seats. That's thin.</p>
 </div></div></section>
-<section><div class="wrap"><h2>The chance</h2><div class="say">
-  <p class="formula">Chance = <b>times it went that way + 1</b> ÷ <b>times it came up + 2</b></p>
-  <p>2028 lands in a spot that has come up {{like_w}} times, in {{like}}. The party in power lost all {{like_w}}. That makes {{like_1}} ÷ {{like_2}}, or {{pct}}%.</p>
-  <p>The extra win and loss are there because {{like_w}} elections aren't many. Without them, {{like_n}} for {{like_n}} would read as 100%. The fix is an old one, called the <a href="https://en.wikipedia.org/wiki/Rule_of_succession">rule of succession</a>.</p>
-  <table class="odds"><thead><tr><th scope="col">Where an election lands</th><th scope="col">Since {{since}}</th><th scope="col">What happened</th><th scope="col">The chance</th></tr></thead><tbody>{{chances}}</tbody></table>
+<section id="vote"><div class="wrap"><h2>The popular vote</h2><div class="say">
+  <p class="formula">Vote = <b>{{start}}</b> + <b>{{point}}</b> × growth × credit − <b>{{seat}}</b> × seats lost</p>
+  <p>That's the share the party in the White House gets, out of the votes for the two big parties. The three numbers in yellow are the ones that fit the {{n}} elections since {{since}} best (least squares).</p>
+  <ul>
+    <li><b>Growth</b> is output per person, the election year against the midterm year, in per cent.</li>
+    <li><b>Credit</b> is 1 for a president who runs again and ½ for a new nominee. It's 0 if the party tried to replace its president.</li>
+    <li><b>Seats lost</b> are House seats lost in the midterm. They count against a new nominee only.</li>
+  </ul>
+  <p>For 2028: {{start}} + {{growth_part}} − {{seat}} × {{lost}} = {{vote_us}}% for {{us}}, which leaves {{vote_them}}% for {{them}}.</p>
+  <h3>Growth is the strong part</h3>
+  <p>When a president runs again, each extra 1% of output per person has been worth {{point}} points, give or take 0.20 (one standard error). If a new nominee's credit is left for the data to set, it comes out at 0.48, close to the half used here. Setting it at a quarter or three quarters moves the 2028 estimate by about 0.1.</p>
+  <p>Nobody knows 2028's growth yet, so {{grow}}% is a forecast. It takes output through the third quarter of 2026, then adds {{survey}}% a year, the growth economists expected in <a href="https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/spf-q4-2026">November's survey</a> by the Philadelphia Fed, less {{population}}% a year for population.</p>
+  <h3>The midterm is the weak part</h3>
+  <p>Every 10 seats have cost a new nominee {{ten}} points, give or take 0.5, so the cost could be nothing at all. It rests on five people: Nixon in 1960, Bush in 1988, Gore in 2000, McCain in 2008 and Clinton in 2016. For presidents who ran again, lost seats made no clear difference to the vote, so they aren't counted.</p>
+  <p>It matters a lot for 2028. Leave the midterm out and the formula has {{us}} just ahead, with 50.6%. This is what it says for other midterms:</p>
+  <table class="short"><thead><tr><th scope="col">Seats lost</th><th scope="col">Points</th><th scope="col">{{us}} get</th><th scope="col">Chance they keep the White House</th></tr></thead><tbody>{{tries}}</tbody></table>
+</div></div></section>
+<section><div class="wrap"><h2>The chances</h2><div class="say">
+  <p class="formula">Chance = the part of a bell curve that lies <b>above 50%</b></p>
+  <p>The middle of the curve is the estimate. Its width is how far the estimate has been off: {{miss_now}} points (root mean square) when past elections are estimated two years ahead.</p>
+  <p>The White House adds one more doubt, because the state that decides the Electoral College never votes exactly like the country. Since {{since}} it has been {{tilted}} points away on average, {{tilt_r}} times toward Republicans and {{tilt_d}} times toward Democrats. The last three all leaned Republican, but one election's lean has said nothing about the next one's (a correlation of 0.02). So the lean widens the curve by a typical {{gap}} points and doesn't move it.</p>
+  <p>Out of 100, that gives {{ahead}} {{vote_top}} for the popular vote and {{top}} for the White House. The hundred balls on the main page are cut from the same curve, each one as likely as the next.</p>
 </div></div></section>
 <section><div class="wrap"><h2>How well it does</h2><div class="say">
-  <h3>The record</h3>
+  <h3>The three questions</h3>
   <p>{{right}} on the White House since {{since}}, missing {{missed}}. On the popular vote it's also {{right_vote}}, missing {{missed_vote}}.</p>
-  <h3>A harder test</h3>
-  <p>Take one election out. Set both lines from the other 18, in the middle of whatever fits them best. Then call the one left out. Do that for all {{n}} and the rule gets {{loo}}, missing {{loo_missed}}.</p>
+  <h3>A harder test of the questions</h3>
+  <p>Take one election out. Set both lines from the other {{rest}}, in the middle of whatever fits them best. Then call the one left out. Do that for all {{n}} and the rule gets {{loo}}, missing {{loo_missed}}.</p>
   <h3>Could it be luck?</h3>
   <p>The party in power won {{wins}} of these {{n}} elections. There are {{ways}} ways to hand {{wins}} wins to {{n}} elections. Even with the lines set to fit each one as well as they can, only {{hits}} of them score 18 or better. That's 1 in {{odds}}.</p>
+  <h3>The vote estimate</h3>
+  <p>Here each election is estimated by a formula fitted to the other {{rest}}. It's {{loo_off}} points off on average. Guessing 50% every time would be {{even_off}} off. The estimate also ends up on the right side of 50% for the White House in {{loo_won}}, missing {{loo_wrong}}.</p>
+  {{aimed}}
+  <h3>Two years ahead</h3>
+  <p>For the {{early_n}} elections since 1972, the growth that economists expected at the time can stand in for the growth that came. Done that way, the estimate is {{early}} points off on average. That's the test that fits today, so the 2028 chances use it.</p>
+  <h3>As if it had been running</h3>
+  <p>Each row uses only the elections before it, with growth known, as it is right before the vote. These are off by {{asif_off}} points on average.</p>
+  <table class="asif"><thead><tr><th scope="col">Year</th><th scope="col">The call</th><th scope="col">Who won</th><th scope="col">Vote estimate</th><th scope="col">The vote</th><th scope="col">Off by</th></tr></thead><tbody>{{asif}}</tbody></table>
+  <p><a href="https://ka82205.github.io/two-pillars/">Two Pillars</a> gets the vote a little closer: 1.2 points off for the same nine elections. Two years ahead it's 2.1 against 2.5 here, since 1976. Averaging the two doesn't beat it.</p>
   <h3>What the tests can't fix</h3>
-  <p>The questions were picked in December 2026, after trying others, when every one of these results was known. That makes any record look better than it should. 2028 is the first real test.</p>
+  <p>The questions and the formula were picked in December 2026, after trying others, when every one of these results was known. That makes any record look better than it should. 2028 is the first real test.</p>
 </div></div></section>
-<section><div class="wrap"><h2>What could change the call</h2><div class="say">
-  <p>The midterm is over, so the call won't move with the news. It changes only if a sitting president ends up on the ballot, for example if the vice president takes over before the election and runs.</p>
-  <p>Then the economy would decide. Output per person would have to be more than {{richer}}% higher in 2028 than in 2026. <span id="live">The first number comes out in 2027.</span></p>
+<section><div class="wrap"><h2>What could change</h2><div class="say">
+  <p><b>The vote estimate</b> moves with growth. New figures and new forecasts come out every three months.</p>
+  <p><b>The call</b> doesn't, because the midterm is over. It changes only if a sitting president ends up on the ballot, for example if the vice president takes over before the election and runs. Then the economy would decide. Output per person would have to be more than {{richer}}% higher in 2028 than in 2026. <span id="live">The first number comes out in 2027.</span></p>
 </div></div></section>
 <section><div class="wrap"><h2>Why it starts in {{since}}</h2><div class="say">
   <p>That was the first election after the Constitution limited presidents to two terms. Half of this rule is about whether the president can run again, so that's where it starts.</p>
@@ -98,7 +139,7 @@ table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.35}th,td{
 <section><div class="wrap"><h2>Where the ideas come from</h2><div class="say">
   <ul>
     <li>That a fight over the nomination hurts the party in power is an old idea. Here only a fight over the sitting president counts.</li>
-    <li>James Campbell, Bryan Dettrey and Hongxing Yin found in <a href="https://www.acsu.buffalo.edu/~jcampbel/documents/JOPConditionalRetro2010.pdf">2010</a> that the economy counts for more when the president himself is running. That's why the last question depends on it.</li>
+    <li>James Campbell, Bryan Dettrey and Hongxing Yin found in <a href="https://www.acsu.buffalo.edu/~jcampbel/documents/JOPConditionalRetro2010.pdf">2010</a> that the economy counts for more when the president himself is running. That's why the last question depends on it. Campbell's own <a href="https://www.acsu.buffalo.edu/~jcampbel/documents/CampbellFinal08.pdf">forecasts</a> gave a new nominee half the credit for the economy, as the formula here does.</li>
     <li>Judging a new nominee by the midterm came out of this project's own look at past elections.</li>
     <li>Midterm seats and growth since the midterm are also part of <a href="https://ka82205.github.io/two-pillars/">Two Pillars</a>, used in a different way.</li>
   </ul>
@@ -112,13 +153,15 @@ table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.35}th,td{
   </ul>
   <p>The midterm idea was also tried on 620 governor races from 1941 to 2010. A party whose governor couldn't run again won 46% of the time after losing 5% or more of the state house at the last midterm, and 57% otherwise. When he could run, it was 65% and 69%. That leans the same way, but not by enough to prove anything.</p>
 </div></div></section>
-<section><div class="wrap full"><h2>Every election since {{since}}</h2><p>The shaded number is the one that settled it. The percentage is the chance the rule would have given its own call, going by only the elections before that one. On average it gave {{gave}}% to what happened. The popular vote is the margin for the party in the White House, in points.</p>
-  <table class="all"><thead><tr><th scope="col">Year</th><th scope="col">President</th><th scope="col">Nominee</th><th scope="col">Tried to replace him?</th><th scope="col">Growth per person</th><th scope="col">Midterm seats</th><th scope="col">The rule says</th><th scope="col">White House</th><th scope="col">Popular vote</th></tr></thead><tbody>{{every}}</tbody></table>
+<section><div class="wrap full"><h2>Every election since {{since}}</h2><p>The shaded number is the one that settled the call. The vote is the share for the party in the White House, out of the two big parties, and so is the deciding state's. Each estimate comes from the other {{rest}} elections.</p>
+  <table class="all"><thead><tr><th scope="col">Year</th><th scope="col">President</th><th scope="col">Nominee</th><th scope="col">Tried to replace him?</th><th scope="col">Growth per person</th><th scope="col">Midterm seats</th><th scope="col">The rule says</th><th scope="col">White House</th><th scope="col">Vote estimate</th><th scope="col">The vote</th><th scope="col">Deciding state</th></tr></thead><tbody>{{every}}</tbody></table>
 </div></section>
 <section><div class="wrap"><h2>Sources</h2><div class="say">
   <ul>
     <li><b>Midterms:</b> Wikipedia, <a href="https://en.wikipedia.org/wiki/United_States_midterm_election">United States midterm election</a>.</li>
     <li><b>Popular vote:</b> Wikipedia, <a href="https://en.wikipedia.org/wiki/List_of_United_States_presidential_elections_by_popular_vote_margin">elections by popular vote margin</a>.</li>
+    <li><b>Deciding states:</b> line the states up from the winner's best to worst, and it's the one that put the winner over the top. Since 1972 they're worked out from the state results <a href="https://github.com/KA82205/the-margin/blob/main/data/results.csv">The Margin</a> keeps. Before that they come from Wikipedia: <a href="https://en.wikipedia.org/wiki/Tipping-point_state">Tipping-point state</a> and its pages on each state's vote.</li>
+    <li><b>Expected growth:</b> the Philadelphia Fed's <a href="https://www.philadelphiafed.org/surveys-and-data/real-time-data-research/survey-of-professional-forecasters">Survey of Professional Forecasters</a>, fourth quarter of each midterm year. Population is from the Bureau of Economic Analysis, through <a href="https://fred.stlouisfed.org/series/B230RC0Q173SBEA">FRED</a>.</li>
     <li><b>Output per person:</b> Bureau of Economic Analysis, through <a href="https://fred.stlouisfed.org/series/A939RX0Q048SBEA">FRED</a>. These are today's revised figures, not the ones that were out at the time.</li>
     <li><b>Delegates:</b> Wikipedia's pages on the conventions, such as <a href="https://en.wikipedia.org/wiki/1976_Republican_National_Convention">1976</a>, <a href="https://en.wikipedia.org/wiki/1980_Democratic_National_Convention">1980</a> and <a href="https://en.wikipedia.org/wiki/1992_Republican_National_Convention">1992</a>.</li>
     <li><b>The ideas left out:</b> murder rates from the FBI, marriage rates from the CDC and Our World in Data, elections abroad from <a href="https://www.v-dem.net/">V-Dem</a> (version 16), and governor races from the <a href="https://ippsr.msu.edu/public-policy/correlates-state-policy">Correlates of State Policy Project</a>.</li>
