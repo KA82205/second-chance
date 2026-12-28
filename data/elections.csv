@@ -1,0 +1,47 @@
+year,party,nominee,president_ran,party_turned,house_before,house_after,growth,popular_vote_margin,kept_white_house
+1836,D,Martin Van Buren,0,,143,143,5.31,14.2,1
+1840,D,Martin Van Buren,1,,128,125,-0.31,-6.0,0
+1848,D,Lewis Cass,0,,142,112,5.29,-4.8,0
+1852,W,Winfield Scott,0,Millard Fillmore was denied the nomination,108,86,9.35,-7.0,0
+1856,D,James Buchanan,0,Franklin Pierce was denied the nomination,158,83,-0.15,12.2,1
+1860,D,Stephen Douglas,0,,133,98,5.39,-10.1,0
+1864,R,Abraham Lincoln,1,,108,85,9.95,10.1,1
+1872,R,Ulysses S. Grant,1,,171,139,3.93,11.8,1
+1876,R,Rutherford B. Hayes,0,,199,106,1.71,-3.0,1
+1880,R,James Garfield,0,,136,132,20.33,0.1,1
+1884,R,James Blaine,0,Chester Arthur was denied the nomination,151,118,-0.53,-0.6,0
+1888,D,Grover Cleveland,1,,183,167,-0.38,0.8,0
+1892,R,Benjamin Harrison,1,Benjamin Harrison got 59% of the delegates,179,86,9.9,-3.0,0
+1896,D,William Jennings Bryan,0,,220,93,5.77,-4.3,0
+1900,R,William McKinley,1,,205,189,8.22,6.1,1
+1904,R,Theodore Roosevelt,1,,201,210,-0.24,18.8,1
+1908,R,William Howard Taft,0,,251,224,-10.06,8.5,1
+1912,R,William Howard Taft,1,William Howard Taft got 52% of the delegates,219,163,3.53,-14.4,0
+1916,D,Woodrow Wilson,1,,291,230,12.38,3.1,1
+1920,D,James Cox,0,,214,192,-3.04,-26.2,0
+1924,R,Calvin Coolidge,1,,302,225,11.16,25.2,1
+1928,R,Herbert Hoover,0,,247,238,-1.69,17.4,1
+1932,R,Herbert Hoover,1,,270,218,-21.64,-17.8,0
+1936,D,Franklin Roosevelt,1,,313,322,21.93,24.3,1
+1940,D,Franklin Roosevelt,1,,334,262,14.05,10.0,1
+1944,D,Franklin Roosevelt,1,,267,222,14.32,7.5,1
+1948,D,Harry Truman,1,,242,188,-0.6,4.7,1
+1952,D,Adlai Stevenson,0,Harry Truman quit after losing the New Hampshire primary,263,235,8.69,-10.9,0
+1956,R,Dwight Eisenhower,1,,221,203,5.63,15.5,1
+1960,R,Richard Nixon,0,,201,153,5.68,-0.2,0
+1964,D,Lyndon Johnson,1,,262,258,7.3,22.7,1
+1968,D,Hubert Humphrey,0,Lyndon Johnson quit after a close New Hampshire primary,295,248,5.56,-0.8,0
+1972,R,Richard Nixon,1,,192,180,6.21,23.6,1
+1976,R,Gerald Ford,1,Gerald Ford got 53% of the delegates,192,144,3.15,-2.1,0
+1980,D,Jimmy Carter,1,Jimmy Carter got 64% of the delegates,292,277,0.61,-10.6,0
+1984,R,Ronald Reagan,1,,192,166,10.17,18.3,1
+1988,R,George H. W. Bush,0,,182,177,5.85,7.8,1
+1992,R,George H. W. Bush,1,,175,167,0.69,-6.9,0
+1996,D,Bill Clinton,1,,258,204,4.08,9.5,1
+2000,D,Al Gore,0,,207,211,6.65,0.5,0
+2004,R,George W. Bush,1,,221,229,4.82,2.5,1
+2008,R,John McCain,0,,231,199,0.2,-7.4,0
+2012,D,Barack Obama,1,,256,193,2.28,3.9,1
+2016,D,Hillary Clinton,0,,201,188,3.2,2.2,0
+2020,R,Donald Trump,1,,241,200,-0.47,-4.5,0
+2024,D,Kamala Harris,0,Joe Biden quit under pressure from his party,222,213,4.17,-1.5,0

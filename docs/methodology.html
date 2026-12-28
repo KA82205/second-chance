@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Methodology | Second Chance</title>
+<meta name="description" content="Every rule, number and test behind Second Chance, and all 46 elections since 1836.">
+<meta name="theme-color" content="#ff9f1c" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#24103b" media="(prefers-color-scheme: dark)">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Visit counts (Umami: no cookies, nothing personal). Opening a page with ?nocount stops counting this browser's visits; ?count starts it again. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="4be075b2-958d-443d-b59a-8b27653af35e" data-domains="ka82205.github.io" data-do-not-track="true"></script>
+<script>try { if (/[?&]nocount\b/.test(location.search)) localStorage.setItem("umami.disabled", "1"); if (/[?&]count\b/.test(location.search)) localStorage.removeItem("umami.disabled"); } catch (e) {}</script>
+<style>
+@font-face{font-family:Shrikhand;src:url(fonts/shrikhand.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Jost;src:url(fonts/jost.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light dark;--plum:#2b0f45;--sun:#ffd84a;--hot:#ff6a13;--ground:light-dark(#ff9f1c,#24103b);--edge:light-dark(#2b0f45,#8e62e6);--push:light-dark(#2b0f45,#ffd84a);--pushed:light-dark(#fff,#2b0f45);--ink:light-dark(#2b0f45,#fbf3ff);--paper:light-dark(#fff,#170a26);--rule:light-dark(#e3d9ee,#432b60);--sunny:light-dark(#ffd84a,#4a2194);--dem:#1c55c4;--rep:#c92438}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0}
+html{scroll-padding-top:20px;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:18px/1.5 Jost,Futura,"Century Gothic",sans-serif;overflow-x:clip}
+h1,h2{font-family:Shrikhand,Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(29px,3.5vw,42px);margin-bottom:14px}h3{font-weight:700}
+p{max-width:64ch;text-wrap:pretty}a{color:inherit;text-underline-offset:3px}
+.wrap,.in,.top{max-width:1180px;margin-inline:auto}
+section,.hero,footer{padding:clamp(40px,5vw,72px) max(5vw,18px)}
+.hero{background:var(--ground);padding-top:14px}.paper{background:var(--paper)}.plum{background:var(--plum);color:#fff}.sunny{background:var(--sunny)}
+.D{--sign:var(--dem)}.R{--sign:var(--rep)}
+.top{display:flex;gap:26px;margin-bottom:22px;font-weight:600}.top a{display:flex;align-items:center;min-height:44px;text-decoration:none;border-bottom:3px solid #0000}.top a:hover,.top [aria-current]{border-color:currentColor}
+.lead{font-size:20px}
+button{font:inherit;color:inherit}#launch{margin-top:24px;min-height:50px;padding:0 24px;border:0;border-radius:99px;background:var(--push);color:var(--pushed);font-weight:600;font-size:19px;cursor:pointer}#launch:hover{background:light-dark(#5b2bb0,#fff)}
+:focus-visible{outline:4px solid var(--hot);outline-offset:3px}
+footer{background:#190828;color:#f3eaff}.sisters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr));gap:22px clamp(20px,3vw,40px);margin-bottom:28px;font-size:17px;line-height:1.4}.sisters a{display:block;font-weight:700;font-size:20px;margin-bottom:2px}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;max-width:none}.coffee{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:99px;background:var(--sun);color:#2b0f45;font-weight:700;text-decoration:none}
+::selection{background:var(--sun);color:#2b0f45}
+@media(max-width:560px){body{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.seen{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hero{padding-bottom:clamp(28px,4vw,48px)}.hero h1{font-size:clamp(38px,5vw,58px)}.hero .lead{margin-top:12px}
+main section+section{border-top:2px solid var(--rule)}main .wrap{display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:16px clamp(24px,5vw,72px)}main h2{font-size:clamp(25px,2.6vw,32px)}
+.say>*+*{margin-top:14px}.say ol,.say ul{padding-left:1.25em}.say li+li{margin-top:8px}.say li{max-width:64ch}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.35}th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--rule)}thead th{border-bottom:2px solid var(--ink)}td:first-child,th[scope=row]{font-weight:700}
+.lines{max-width:34rem}.wide{grid-column:1/-1}.no{display:inline-block;background:var(--hot);color:#2b0f45;border-radius:6px;padding:0 8px;font-weight:700}
+main .full{display:block}.full h2{margin-bottom:6px}.full table{margin-top:18px}
+@media(max-width:760px){main .wrap{grid-template-columns:minmax(0,1fr)}.all thead{display:none}.all tr{display:grid;grid-template-columns:3.6rem minmax(0,1fr);gap:0 10px;padding:12px 0;border-bottom:1px solid var(--rule)}.all td,.all th{border:0;padding:0}.all th{grid-row:1/5}}
+</style>
+</head>
+<body>
+<header class="hero"><nav class="top"><a href="./">Second Chance</a><a href="methodology.html" aria-current="page">Methodology</a></nav>
+  <div class="in"><h1>Methodology</h1><p class="lead">Every rule, number and test behind the 2028 call.</p></div></header>
+<main>
+<section><div class="wrap"><h2>The three questions</h2><div class="say">
+  <p>The model says whether the party in power keeps the White House. Each election is settled by one or two questions, asked in this order.</p>
+  <ol>
+    <li><b>Did the president's own party turn on him?</b> He was denied the nomination, quit under pressure from his party, or was renominated with under two-thirds of the delegates. If so, the party loses.</li>
+    <li><b>If he is on the ballot, is the country more than 2% richer per person?</b> That is real output per person in the election year against the midterm year. If so, he stays. If not, he loses.</li>
+    <li><b>If he isn't, did his party lose 10 or more House seats in the midterm?</b> That is its seats just before the midterm against just after. If so, the party loses. If not, it stays.</li>
+  </ol>
+  <p>For 2028, Republicans went from 220 House seats to 175, and Donald Trump can't be elected again. That settles it at the third question.</p>
+</div></div></section>
+<section><div class="wrap"><h2>Where the lines sit</h2><div class="say">
+  <p>Any seat line from 10 to 13 gives the same record, and so does any growth line from 0.7% to 2.2%.</p>
+  <table class="lines"><thead><tr><th scope="col">Seats lost</th><th scope="col">Right since 1952</th><th scope="col">Right 1836 to 1948</th></tr></thead><tbody><tr><th scope="row">5 or more</th><td>17 of 19</td><td>21 of 27</td></tr><tr><th scope="row">8 or more</th><td>18 of 19</td><td>21 of 27</td></tr><tr><th scope="row">10 or more</th><td>18 of 19</td><td>22 of 27</td></tr><tr><th scope="row">13 or more</th><td>18 of 19</td><td>22 of 27</td></tr><tr><th scope="row">14 or more</th><td>17 of 19</td><td>22 of 27</td></tr><tr><th scope="row">20 or more</th><td>17 of 19</td><td>22 of 27</td></tr><tr><th scope="row">25 or more</th><td>17 of 19</td><td>21 of 27</td></tr></tbody></table>
+  <p>The seat line is no higher than 13 because of 2016 alone. The party in power lost 13 seats, then won the popular vote and lost the White House. One election is thin evidence.</p>
+</div></div></section>
+<section><div class="wrap"><h2>The chance</h2><div class="say">
+  <p>Nine past elections landed where 2028 has, and the party in power lost the White House in 7 of them. One win and one loss are added so that a few elections can't look like certainty. That makes 8 of 11, or 73%.</p>
+  <p>It also lost the popular vote in 7 of the 9. The middle result was a loss by 4.3 points.</p>
+</div></div></section>
+<section><div class="wrap"><h2>The harder test</h2><div class="say">
+  <p>Every election since 1952 was called again with both lines set only by the elections before it, taking the middle of the lines that fit those best. That gets 16 of 19, missing 1992, 2000 and 2016.</p>
+  <p>Even this flatters the model. The questions themselves were picked in December 2026, when every result was known.</p>
+  <p>On the popular vote the three questions get 18 of 19 since 1952, missing 2016, and 40 of 46 since 1836.</p>
+</div></div></section>
+<section><div class="wrap"><h2>What's borrowed</h2><div class="say">
+  <ul>
+    <li>The first question is close to Key 2 of Allan Lichtman's <a href="https://en.wikipedia.org/wiki/The_Keys_to_the_White_House">13 Keys</a>, no serious contest for the nomination. It is narrower here, because only a party turning on its own sitting president counts.</li>
+    <li>The second follows James Campbell, Bryan Dettrey and Hongxing Yin, who found in <a href="https://www.acsu.buffalo.edu/~jcampbel/documents/JOPConditionalRetro2010.pdf">2010</a> that a president's record counts for more when he is the one running.</li>
+    <li>The third came out of this project's own look at past elections.</li>
+    <li>Midterm seats and growth since the midterm are also part of <a href="https://ka82205.github.io/two-pillars/">Two Pillars</a>, used in a different way.</li>
+  </ul>
+</div></div></section>
+<section><div class="wrap"><h2>Tested and left out</h2><div class="say">
+  <ul>
+    <li><b>Murder rates.</b> Whether the rate rose or fell from the last term matched the popular vote in 14 of 17 elections from 1960. State by state, there was no clear link.</li>
+    <li><b>Marriage rates.</b> A rising rate went with better results from 1928 on, and with nothing from 1876 to 1924.</li>
+    <li><b>Inflation compared with what voters had lived through.</b> No better than inflation alone, and neither beat guessing the average.</li>
+    <li><b>Ruling parties abroad.</b> In 1,084 elections since 1946, ruling parties fell together in some years no more than chance would give.</li>
+  </ul>
+  <p>The midterm idea was also tried on 620 governor races from 1941 to 2010. A party whose governor couldn't run again won 46% of the time after losing 5% or more of the state house at the last midterm, and 57% otherwise. When he could run, it was 65% and 69%. That leans the same way, but not by enough to prove anything.</p>
+</div></div></section>
+<section><div class="wrap full"><h2>All 46 elections</h2><p>1844 and 1868 are left out. John Tyler had been thrown out of his party, and Andrew Johnson never clearly had one.</p>
+  <table class="all"><thead><tr><th scope="col">Year</th><th scope="col">Party in power</th><th scope="col">What settled it</th><th scope="col">Rule says</th><th scope="col">White House</th></tr></thead><tbody><tr><th scope="row">1836</th><td>Democrats</td><td>Martin Van Buren ran in the president's place, after the party held its House seats in the midterm</td><td>Keeps it</td><td>Kept</td></tr><tr><th scope="row">1840</th><td>Democrats</td><td>Martin Van Buren ran again, with the country 0.3% poorer per person than at the midterm</td><td>Loses it</td><td>Lost</td></tr><tr><th scope="row">1848</th><td>Democrats</td><td>Lewis Cass ran in the president's place, after the party lost 30 House seats in the midterm</td><td>Loses it</td><td>Lost</td></tr><tr><th scope="row">1852</th><td>Whigs</td><td>Millard Fillmore was denied the nomination</td><td>Loses it</td><td>Lost</td></tr><tr><th scope="row">1856</th><td>Democrats</td><td>Franklin Pierce was denied the nomination</td><td>Loses it</td><td><span class=no>Wrong</span> Kept</td></tr><tr><th scope="row">1860</th><td>Democrats</td><td>Stephen Douglas ran in the president's place, after the party lost 35 House seats in the midterm</td><td>Loses it</td><td>Lost</td></tr><tr><th scope="row">1864</th><td>Republicans</td><td>Abraham Lincoln ran again, with the country 9.9% richer per person than at the midterm</td><td>Keeps it</td><td>Kept</td></tr><tr><th scope="row">1872</th><td>Republicans</td><td>Ulysses S. Grant ran again, with the country 3.9% richer per person than at the midterm</td><td>Keeps it</td><td>Kept</td></tr><tr><th scope="row">1876</th><td>Republicans</td><td>Rutherford B. Hayes ran in the president's place, after the party lost 93 House seats in the midterm</td><td>Loses it</td><td><span class=no>Wrong</span> Kept</td></tr><tr><th scope="row">1880</th><td>Republicans</td><td>James Garfield ran in the president's place, after the party lost 4 House seats in the midterm</td><td>Keeps it</td><td>Kept</td></tr><tr><th scope="row">1884</th><td>Republicans</td><td>Chester Arthur was denied the nomination</td><td>Loses it</td><td>Lost</td></tr><tr><th scope="row">1888</th><td>Democrats</td><td>Grover Cleveland ran again, with the country 0.4% poorer per person than at the midterm</td><td>Loses it</td><td>Lost</td></tr><tr><th scope="row">1892</th><td>Republicans</td><td>Benjamin Harrison got 59% of the delegates</td><td>Loses it</td><td>Lost</td></tr><tr><th scope="row">1896</th><td>Democrats</td><td>William Jennings Bryan ran in the president's place, after the party lost 127 House seats in the midterm</td><td>Loses it</td><td>Lost</td></tr><tr><th scope="row">1900</th><td>Republicans</td><td>William McKinley ran again, with the country 8.2% richer per person than at the midterm</td><td>Keeps it</td><td>Kept</td></tr><tr><th scope="row">1904</th><td>Republicans</td><td>Theodore Roosevelt ran again, with the country 0.2% poorer per person than at the midterm</td><td>Loses it</td><td><span class=no>Wrong</span> Kept</td></tr><tr><th scope="row">1908</th><td>Republicans</td><td>William Howard Taft ran in the president's place, after the party lost 27 House seats in the midterm</td><td>Loses it</td><td><span class=no>Wrong</span> Kept</td></tr><tr><th scope="row">1912</th><td>Republicans</td><td>William Howard Taft got 52% of the delegates</td><td>Loses it</td><td>Lost</td></tr><tr><th scope="row">1916</th><td>Democrats</td><td>Woodrow Wilson ran again, with the country 12.4% richer per person than at the midterm</td><td>Keeps it</td><td>Kept</td></tr><tr><th scope="row">1920</th><td>Democrats</td><td>James Cox ran in the president's place, after the party lost 22 House seats in the midterm</td><td>Loses it</td><td>Lost</td></tr><tr><th scope="row">1924</th><td>Republicans</td><td>Calvin Coolidge ran again, with the country 11.2% richer per person than at the midterm</td><td>Keeps it</td><td>Kept</td></tr><tr><th scope="row">1928</th><td>Republicans</td><td>Herbert Hoover ran in the president's place, after the party lost 9 House seats in the midterm</td><td>Keeps it</td><td>Kept</td></tr><tr><th scope="row">1932</th><td>Republicans</td><td>Herbert Hoover ran again, with the country 21.6% poorer per person than at the midterm</td><td>Loses it</td><td>Lost</td></tr><tr><th scope="row">1936</th><td>Democrats</td><td>Franklin Roosevelt ran again, with the country 21.9% richer per person than at the midterm</td><td>Keeps it</td><td>Kept</td></tr><tr><th scope="row">1940</th><td>Democrats</td><td>Franklin Roosevelt ran again, with the country 14.1% richer per person than at the midterm</td><td>Keeps it</td><td>Kept</td></tr><tr><th scope="row">1944</th><td>Democrats</td><td>Franklin Roosevelt ran again, with the country 14.3% richer per person than at the midterm</td><td>Keeps it</td><td>Kept</td></tr><tr><th scope="row">1948</th><td>Democrats</td><td>Harry Truman ran again, with the country 0.6% poorer per person than at the midterm</td><td>Loses it</td><td><span class=no>Wrong</span> Kept</td></tr><tr><th scope="row">1952</th><td>Democrats</td><td>Harry Truman quit after losing the New Hampshire primary</td><td>Loses it</td><td>Lost</td></tr><tr><th scope="row">1956</th><td>Republicans</td><td>Dwight Eisenhower ran again, with the country 5.6% richer per person than at the midterm</td><td>Keeps it</td><td>Kept</td></tr><tr><th scope="row">1960</th><td>Republicans</td><td>Richard Nixon ran in the president's place, after the party lost 48 House seats in the midterm</td><td>Loses it</td><td>Lost</td></tr><tr><th scope="row">1964</th><td>Democrats</td><td>Lyndon Johnson ran again, with the country 7.3% richer per person than at the midterm</td><td>Keeps it</td><td>Kept</td></tr><tr><th scope="row">1968</th><td>Democrats</td><td>Lyndon Johnson quit after a close New Hampshire primary</td><td>Loses it</td><td>Lost</td></tr><tr><th scope="row">1972</th><td>Republicans</td><td>Richard Nixon ran again, with the country 6.2% richer per person than at the midterm</td><td>Keeps it</td><td>Kept</td></tr><tr><th scope="row">1976</th><td>Republicans</td><td>Gerald Ford got 53% of the delegates</td><td>Loses it</td><td>Lost</td></tr><tr><th scope="row">1980</th><td>Democrats</td><td>Jimmy Carter got 64% of the delegates</td><td>Loses it</td><td>Lost</td></tr><tr><th scope="row">1984</th><td>Republicans</td><td>Ronald Reagan ran again, with the country 10.2% richer per person than at the midterm</td><td>Keeps it</td><td>Kept</td></tr><tr><th scope="row">1988</th><td>Republicans</td><td>George H. W. Bush ran in the president's place, after the party lost 5 House seats in the midterm</td><td>Keeps it</td><td>Kept</td></tr><tr><th scope="row">1992</th><td>Republicans</td><td>George H. W. Bush ran again, with the country 0.7% richer per person than at the midterm</td><td>Loses it</td><td>Lost</td></tr><tr><th scope="row">1996</th><td>Democrats</td><td>Bill Clinton ran again, with the country 4.1% richer per person than at the midterm</td><td>Keeps it</td><td>Kept</td></tr><tr><th scope="row">2000</th><td>Democrats</td><td>Al Gore ran in the president's place, after the party won 4 House seats in the midterm</td><td>Keeps it</td><td><span class=no>Wrong</span> Lost</td></tr><tr><th scope="row">2004</th><td>Republicans</td><td>George W. Bush ran again, with the country 4.8% richer per person than at the midterm</td><td>Keeps it</td><td>Kept</td></tr><tr><th scope="row">2008</th><td>Republicans</td><td>John McCain ran in the president's place, after the party lost 32 House seats in the midterm</td><td>Loses it</td><td>Lost</td></tr><tr><th scope="row">2012</th><td>Democrats</td><td>Barack Obama ran again, with the country 2.3% richer per person than at the midterm</td><td>Keeps it</td><td>Kept</td></tr><tr><th scope="row">2016</th><td>Democrats</td><td>Hillary Clinton ran in the president's place, after the party lost 13 House seats in the midterm</td><td>Loses it</td><td>Lost</td></tr><tr><th scope="row">2020</th><td>Republicans</td><td>Donald Trump ran again, with the country 0.5% poorer per person than at the midterm</td><td>Loses it</td><td>Lost</td></tr><tr><th scope="row">2024</th><td>Democrats</td><td>Joe Biden quit under pressure from his party</td><td>Loses it</td><td>Lost</td></tr></tbody></table>
+</div></section>
+<section><div class="wrap"><h2>Sources</h2><div class="say">
+  <ul>
+    <li><b>Midterms:</b> Wikipedia, <a href="https://en.wikipedia.org/wiki/United_States_midterm_election">United States midterm election</a>.</li>
+    <li><b>Popular vote:</b> Wikipedia, <a href="https://en.wikipedia.org/wiki/List_of_United_States_presidential_elections_by_popular_vote_margin">elections by popular vote margin</a>.</li>
+    <li><b>Output per person:</b> Bureau of Economic Analysis from 1947, through <a href="https://fred.stlouisfed.org/series/A939RX0Q048SBEA">FRED</a>. Before that, the <a href="https://www.rug.nl/ggdc/historicaldevelopment/maddison/releases/maddison-project-database-2020">Maddison Project Database 2020</a> (Bolt and van Zanden), through Our World in Data.</li>
+    <li><b>Nominations:</b> Wikipedia's pages on the conventions of <a href="https://en.wikipedia.org/wiki/1892_Republican_National_Convention">1892</a>, <a href="https://en.wikipedia.org/wiki/1912_Republican_National_Convention">1912</a>, <a href="https://en.wikipedia.org/wiki/1976_Republican_National_Convention">1976</a> and <a href="https://en.wikipedia.org/wiki/1980_Democratic_National_Convention">1980</a>.</li>
+    <li><b>The ideas left out:</b> murder rates from the FBI, marriage rates from the CDC and Our World in Data, elections abroad from <a href="https://www.v-dem.net/">V-Dem</a> (version 16), and governor races from the <a href="https://ippsr.msu.edu/public-policy/correlates-state-policy">Correlates of State Policy Project</a>.</li>
+    <li><b>Typefaces:</b> Shrikhand and Jost, under the SIL Open Font License.</li>
+  </ul>
+  <p>The code and the data are on <a href="https://github.com/KA82205/second-chance">GitHub</a>.</p>
+</div></div></section>
+</main>
+<footer><div class="in">
+  <div class="sisters">
+    <p><a href="https://ka82205.github.io/two-pillars/">Two Pillars</a>A united party and steady unemployment.</p>
+    <p><a href="https://ka82205.github.io/the-margin/">The Margin</a>A forecast with chances for every state.</p>
+    <p><a href="https://ka82205.github.io/tipping-point/">Tipping Point</a>Two published academic models, side by side.</p>
+    <p><a href="https://ka82205.github.io/misery-and-momentum/">Misery and Momentum</a>The early primaries and the economy.</p>
+  </div>
+  <p class="links"><a class="coffee" href="https://buymeacoffee.com/ka82205" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M5 9h11v4.5A5.5 5.5 0 0 1 10.5 19 5.5 5.5 0 0 1 5 13.5z"/><path d="M16 10.5h1.2a2.8 2.8 0 0 1 0 5.6h-1.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M8.3 3.2c-.8 1 .8 1.6 0 2.8M12.3 3.2c-.8 1 .8 1.6 0 2.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>Buy me a coffee</a><a href="methodology.html">Methodology</a><span>Second Chance is an independent project.</span></p>
+</div></footer>
+</body>
+</html>
