@@ -1,19 +1,24 @@
-"""Second Chance: who keeps the White House, from three questions about the party in power.
+"""Second Chance: does the party in the White House keep it?
 
-1. Did the president's own party turn on him? He was denied the nomination, quit under pressure from the party, or was
-   renominated with under two-thirds of the delegates. If so, the party loses.
-2. If he is on the ballot: is the country more than 2% richer per person than in the midterm year? If so, he stays.
-3. If he is not: did his party lose 10 or more House seats in the midterm? If so, the party loses.
+The questions are asked in order, and the first one that settles it decides. Nothing is added up.
 
-    python model.py      prints the record and the reading for the coming election
+1. Did the president's own party try to replace him? He was denied the nomination, quit under pressure from the party, or
+   got under two-thirds of the delegates. If so, the party loses.
+2. Is he on the ballot? This only picks the last question.
+3. If he is: is output per person more than 2% higher than in the midterm year? If so, he stays. If not, he loses.
+   If he is not: did his party lose 10 or more House seats in the midterm? If so, it loses. If not, it stays.
+
+    python model.py      prints the record, the tests and the reading for the coming election
 """
 import csv, os
+from itertools import combinations
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RICHER, SEATS = 2.0, 10
-TURNED, RICH, FLAT, BEATEN, FINE = 'turned', 'rich', 'flat', 'beaten', 'fine'     # the five places an election can land
-KEEPS = {TURNED: False, RICH: True, FLAT: False, BEATEN: False, FINE: True}
-NEXT = {'year': 2028, 'party': 'R', 'president_ran': 0, 'party_turned': '', 'house_before': 220, 'house_after': 175, 'growth': None}
+REPLACED, RICH, FLAT, BEATEN, FINE = 'replaced', 'rich', 'flat', 'beaten', 'fine'     # the five places an election can land
+KEEPS = {REPLACED: False, RICH: True, FLAT: False, BEATEN: False, FINE: True}
+NEXT = {'year': 2028, 'party': 'R', 'president': 'Donald Trump', 'president_ran': 0, 'replaced': '', 'house_before': 220, 'house_after': 175, 'growth': None}
+READ = '2026-12-28'                                   # the day NEXT was last filled in
 
 
 def elections(path=os.path.join(HERE, 'data', 'elections.csv')):
@@ -31,7 +36,7 @@ def seats(r):
 
 
 def lands(r, richer=RICHER, line=SEATS):
-    if r['party_turned']: return TURNED
+    if r['replaced']: return REPLACED
     if r['president_ran']: return RICH if r['growth'] > richer else FLAT
     return BEATEN if seats(r) <= -line else FINE
 
@@ -46,13 +51,12 @@ def right_vote(r, **lines):
     return KEEPS[lands(r, **lines)] == (r['popular_vote_margin'] > 0)
 
 
-def record(rows, since=0, until=9999, check=right, **lines):
-    use = [r for r in rows if since <= r['year'] <= until]
-    return sum(check(r, **lines) for r in use), len(use)
+def record(rows, check=right, **lines):
+    return sum(check(r, **lines) for r in rows), len(rows)
 
 
 def alike(rows, r):
-    """Past elections that landed in the same place as `r`."""
+    """The elections in `rows` that landed in the same place as `r`."""
     return [x for x in rows if lands(x) == lands(r)]
 
 
@@ -63,25 +67,50 @@ def chance(rows, r):
     return (lost + 1) / (len(a) + 2)
 
 
-def strict(rows, since=1952, check=right):
-    """Every election since `since` called with both lines set by the elections before it alone. Returns the years missed."""
-    def middle(grid, score):
-        s = [score(g) for g in grid]; best = [g for g, v in zip(grid, s) if v == max(s)]; n = len(best)
-        return best[n // 2] if n % 2 else (best[n // 2 - 1] + best[n // 2]) / 2
-    missed = []
-    for i, r in enumerate(rows):
-        if r['year'] < since: continue
-        past = [x for x in rows[:i] if not x['party_turned']]; ran = [x for x in past if x['president_ran']]; new = [x for x in past if not x['president_ran']]
-        richer = middle([k / 4 for k in range(-4, 33)], lambda g: sum(check(x, richer=g) for x in ran)); line = middle(list(range(1, 61)), lambda s: sum(check(x, line=s) for x in new))
-        if not check(r, richer=richer, line=line): missed.append(r['year'])
+def chance_then(rows, r):
+    """The same chance for a past election, from only the elections before it."""
+    return chance([x for x in rows if x['year'] < r['year']], r)
+
+
+# ---------------------------------------------------------------------------------------------------------------- the tests
+GROWTHS, LOSSES = [k / 10 for k in range(-30, 121)], list(range(1, 64))
+
+
+def fitting(grid, score):
+    """The lines that score best, lowest to highest."""
+    s = [score(g) for g in grid]; return [g for g, v in zip(grid, s) if v == max(s)]
+
+
+def same(rows, key, grid):
+    """The lowest and highest line that give the same record as the one in use."""
+    ok = [g for g in grid if record(rows, **{key: g}) == record(rows)]; return min(ok), max(ok)
+
+
+def leave_one_out(rows):
+    """Each election called with both lines set by the others alone, at the middle of the lines that fit those best. Returns the years missed."""
+    middle = lambda b: (b[(len(b) - 1) // 2] + b[len(b) // 2]) / 2; missed = []
+    for r in rows:
+        rest = [x for x in rows if x is not r]
+        lines = {'richer': middle(fitting(GROWTHS, lambda g: record(rest, richer=g))), 'line': middle(fitting(LOSSES, lambda s: record(rest, line=s)))}
+        if not right(r, **lines): missed.append(r['year'])
     return missed
+
+
+def luck(rows):
+    """Every way of handing the same number of wins to the same elections, each with the lines that fit it best. Returns how many do as well as the
+    real one, and how many there are."""
+    ran = sorted((i for i, r in enumerate(rows) if not r['replaced'] and r['president_ran']), key=lambda i: rows[i]['growth'])
+    new = sorted((i for i, r in enumerate(rows) if not r['replaced'] and not r['president_ran']), key=lambda i: seats(rows[i])); out = [i for i, r in enumerate(rows) if r['replaced']]
+    best = lambda order, kept: max(sum((i in kept) == (k >= cut) for k, i in enumerate(order)) for cut in range(len(order) + 1))
+    score = lambda kept: sum(i not in kept for i in out) + best(ran, kept) + best(new, kept)
+    won = {i for i, r in enumerate(rows) if r['kept_white_house']}; bar = score(won); every = [score(set(c)) >= bar for c in combinations(range(len(rows)), len(won))]
+    return sum(every), len(every)
 
 
 if __name__ == '__main__':
     E = elections()
-    print('White House since 1952: %d of %d' % record(E, 1952), '| before: %d of %d' % record(E, until=1951), '| all: %d of %d' % record(E))
-    print('Popular vote since 1952: %d of %d' % record(E, 1952, check=right_vote), '| all: %d of %d' % record(E, check=right_vote))
-    print('Missed:', [r['year'] for r in E if not right(r)])
-    for p in KEEPS: a = [x for x in E if lands(x) == p]; print(f'  {p:7s} {len(a):2d} elections, kept the White House {sum(x["kept_white_house"] for x in a)}')
-    print('Stricter test, missed:', strict(E), '| popular vote:', strict(E, check=right_vote))
+    print('White House: %d of %d' % record(E), '| popular vote: %d of %d' % record(E, right_vote), '| missed:', [r['year'] for r in E if not right(r)], [r['year'] for r in E if not right_vote(r)])
+    for p in KEEPS: a = [x for x in E if lands(x) == p]; print(f'  {p:8s} {len(a):2d} elections, kept the White House {sum(x["kept_white_house"] for x in a)}')
+    print('Same record with growth lines', same(E, 'richer', GROWTHS), 'and seat lines', same(E, 'line', LOSSES))
+    print('Leaving one out, missed:', leave_one_out(E), '| as good by luck: %d of %d' % luck(E))
     print(NEXT['year'], lands(NEXT), 'party in power loses: %.0f%%' % (100 * chance(E, NEXT)))

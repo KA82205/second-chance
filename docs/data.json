@@ -1,10 +1,125 @@
 {
  "year": 2028,
- "new": "18 of 19",
- "all": "40 of 46",
- "strict": "16 of 19",
- "pct": 73,
- "like_lost": 7,
- "like_all": 9,
- "side": "D"
+ "date": "2026-12-28",
+ "chance": {
+  "D": 80,
+  "R": 20
+ },
+ "right": "18 of 19",
+ "past": [
+  {
+   "year": 1952,
+   "call": "R",
+   "chance": 50,
+   "won": "R"
+  },
+  {
+   "year": 1956,
+   "call": "R",
+   "chance": 50,
+   "won": "R"
+  },
+  {
+   "year": 1960,
+   "call": "D",
+   "chance": 50,
+   "won": "D"
+  },
+  {
+   "year": 1964,
+   "call": "D",
+   "chance": 67,
+   "won": "D"
+  },
+  {
+   "year": 1968,
+   "call": "R",
+   "chance": 67,
+   "won": "R"
+  },
+  {
+   "year": 1972,
+   "call": "R",
+   "chance": 75,
+   "won": "R"
+  },
+  {
+   "year": 1976,
+   "call": "D",
+   "chance": 75,
+   "won": "D"
+  },
+  {
+   "year": 1980,
+   "call": "R",
+   "chance": 80,
+   "won": "R"
+  },
+  {
+   "year": 1984,
+   "call": "R",
+   "chance": 80,
+   "won": "R"
+  },
+  {
+   "year": 1988,
+   "call": "R",
+   "chance": 50,
+   "won": "R"
+  },
+  {
+   "year": 1992,
+   "call": "D",
+   "chance": 50,
+   "won": "D"
+  },
+  {
+   "year": 1996,
+   "call": "D",
+   "chance": 83,
+   "won": "D"
+  },
+  {
+   "year": 2000,
+   "call": "D",
+   "chance": 67,
+   "won": "R"
+  },
+  {
+   "year": 2004,
+   "call": "R",
+   "chance": 86,
+   "won": "R"
+  },
+  {
+   "year": 2008,
+   "call": "D",
+   "chance": 67,
+   "won": "D"
+  },
+  {
+   "year": 2012,
+   "call": "D",
+   "chance": 88,
+   "won": "D"
+  },
+  {
+   "year": 2016,
+   "call": "R",
+   "chance": 75,
+   "won": "R"
+  },
+  {
+   "year": 2020,
+   "call": "D",
+   "chance": 67,
+   "won": "D"
+  },
+  {
+   "year": 2024,
+   "call": "R",
+   "chance": 83,
+   "won": "R"
+  }
+ ]
 }

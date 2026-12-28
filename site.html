@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Second Chance</title>
-<meta name="description" content="Who wins the White House in 2028, from three questions about the party in power. Right in {{new}} elections since 1952.">
+<meta name="description" content="Who wins the White House in 2028, from three questions about the party in power. Right on {{right}} elections since {{since}}.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Second Chance">
 <meta property="og:title" content="Second Chance: who wins the White House in 2028">
-<meta property="og:description" content="A president can recover from a bad midterm. The next nominee from his party usually can't. Three questions, right in {{new}} elections since 1952.">
+<meta property="og:description" content="A president can recover from a bad midterm. The next nominee from his party usually can't. Three questions, right on {{right}} elections since {{since}}.">
 <meta property="og:url" content="https://ka82205.github.io/second-chance/">
 <meta property="og:image" content="https://ka82205.github.io/second-chance/og.png">
 <meta property="og:image:width" content="1200">
@@ -23,135 +23,165 @@
 {{count}}
 <style>
 {{style}}
-.hero .in{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,60px);align-items:center}
-@media(max-width:820px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+.hero .in{display:grid;grid-template:"call table" auto "pick table" 1fr/minmax(0,6fr) minmax(0,5fr);gap:30px clamp(24px,4vw,60px)}
+.call{grid-area:call}.table{grid-area:table;align-self:start}.pick{grid-area:pick}
+@media(max-width:820px){.hero .in{grid-template:"call" "table" "pick"/minmax(0,1fr);gap:28px}}
 .glass{background:var(--sign);color:#fff;border:9px solid var(--edge);border-radius:26px;padding:clamp(20px,3vw,38px)}
 .glass h1{font-size:clamp(35px,4.7vw,58px)}
 .score{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:24px}
 .reels{display:flex;gap:5px;padding:7px;border-radius:12px;background:#0d0616}
 .reels b{width:1.02em;text-align:center;font:700 clamp(46px,5.4vw,66px)/1.24 Jost,Futura,sans-serif;border-radius:6px;background:linear-gradient(#170a26,#54407a 48%,#170a26)}
 .score p{flex:1 1 9em;font-size:19px;line-height:1.35}.score span{display:block;opacity:.88}
-.pitch{margin-top:24px;font-size:19px;line-height:1.5}.pitch+p{margin-top:12px}
-.table{display:block;width:100%;max-width:500px;height:auto;margin-inline:auto;overflow:visible}
-.table text{font:600 25px Jost,Futura,sans-serif;fill:#2b0f45}.table .a{font-size:23px;font-weight:700}.table .p{fill:#fff;text-anchor:middle}
-.table .lamp{transition:opacity .25s}.table.play .lamp{opacity:0}.table.play .lamp.on{opacity:1}
+.pitch{margin-top:24px;font-size:19px;line-height:1.5}.pitch+p{margin-top:10px;font-size:19px}
+.pick>p{margin-top:20px;font-weight:600}
+.balls{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.ball{position:relative;width:47px;height:47px;padding:0;border:0;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff,#dfe4ec 45%,#939db0);color:#2b0f45;font:700 15px/47px Jost,Futura,sans-serif;cursor:pointer}
+.ball.miss::after{content:"\00d7";position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;background:#c3260c;color:#fff;font:700 20px/21px Jost,Futura,sans-serif;text-align:center;box-shadow:0 0 0 2px var(--ground)}
+.ball[aria-pressed=true]{outline:4px solid var(--push);outline-offset:2px}
+.pick #told{margin-top:14px;font-weight:400;min-height:4.5em}
+/* the table: a drawing, with the questions laid over it in real text */
+.table{position:relative;container-type:inline-size;width:100%;max-width:500px;margin-inline:auto;color:#fff;font-weight:600}
+.table>svg{display:block;width:100%;height:auto;overflow:visible}
+.table text{font:700 20px Jost,Futura,sans-serif;fill:#2b0f45}
+.sign{position:absolute;left:21%;width:54.6%;top:10.9%;height:7.4%;display:grid;place-content:center;text-align:center;border-radius:2cqw;background:#0d0616;color:var(--sun);font-size:3.75cqw;line-height:1.16;text-wrap:balance}
+.c{position:absolute;padding:2cqw 2.7cqw;border-radius:2.6cqw;background:#7a50c6;font-size:3.95cqw;line-height:1.18;transition:background-color .2s,color .2s}
+.c.on{background:#fff;color:#2b0f45}.c .a{margin-top:.4em;font-size:.93em;line-height:1.42;visibility:hidden}.c.on .a{visibility:visible}.c .a span{font-weight:500}.c .tag{margin-right:.5em;line-height:1.3}
+.one,.two{left:16%;width:66%}.one{top:19.5%;height:16%}.two{top:38.6%;height:10.3%}
+.mid,.eco{top:52.2%;height:20%;width:32.2%;padding-inline:2.3cqw;font-size:3.6cqw}.mid{left:16%}.eco{left:49.8%}.c.mid span,.c.eco span{display:block;margin-top:-.1em}
+.slot{position:absolute;top:86.9%;width:35%;text-align:center;font-size:3.7cqw;line-height:1.2;opacity:.74}.slot.on{opacity:1}.slot small{display:block;margin-top:.1em;font-size:1em;color:var(--sun);visibility:hidden}.slot.on small{visibility:visible}
+.lose{left:10.5%}.keep{left:49.8%}
+.pocket{fill:#2b0f45;stroke:#a98be0;stroke-width:6}.pocket.on{stroke:#ffd84a}
+@media(max-width:820px){.table{max-width:560px}}@media(max-width:560px){.table{width:calc(100% + 16px);margin-inline:-8px}.pick #told{min-height:6em}}
 </style>
 </head>
 <body>
 <header class="hero">
   <nav class="top"><a href="./" aria-current="page">Second Chance</a><a href="methodology.html">Methodology</a></nav>
   <div class="in">
-    <div>
+    <div class="call">
       <div class="glass {{side}}">
         <h1>{{ahead}} are favored in 2028</h1>
         <div class="score"><div class="reels" aria-hidden="true">{{reels}}</div><p>chance {{ahead}} win the White House<span>{{behind}} {{other}}%</span></p></div>
       </div>
-      <p class="pitch">A president can recover from a bad midterm. The next nominee from his party usually can't. Republicans lost {{lost}} House seats in 2026, and Donald Trump can't run again.</p>
-      <p>In {{like_lost}} of {{like_all}} past elections like this one, the party in power lost the White House.</p>
-      <button id="launch" type="button">Launch the 2028 ball</button>
+      <p class="pitch">{{us}} hold the White House. They lost {{lost}} House seats in the 2026 midterm, and Donald Trump can't run again.</p>
+      <p>Since {{since}}, a party has been in that spot {{like_w}} times: {{like}}. It lost the White House every time.</p>
     </div>
-    <svg class="table" id="table" viewBox="0 0 600 772" role="img" aria-labelledby="tt td">
-      <title id="tt">The 2028 ball on the pinball table</title>
-      <desc id="td">The ball passes three questions. Did the president's own party turn on him? No. Is he running again? No, so no second chance. Did his party lose 10 or more House seats? Yes, {{lost}}. It drops into the pocket marked Republicans lose it.</desc>
-      <defs><radialGradient id="steel" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#dfe4ec"/><stop offset="1" stop-color="#8f99aa"/></radialGradient></defs>
-      <path d="M12 762V294C12 128 128 12 300 12s288 116 288 282v468z" fill="var(--edge)"/>
-      <path d="M34 742V296C34 140 142 34 300 34s266 106 266 262v446z" fill="#5b2bb0"/>
-      <path d="M566 742V296C566 214 536 146 486 100l-1 0c24 54 31 130 31 210v432z" fill="#4a2194"/>
-      <path d="M112 128C156 84 224 60 300 60c44 0 84 8 120 22" fill="none" stroke="#ffd84a" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 37"/>
-      <path d="M514 742V336" stroke="#2b0f45" stroke-width="10" stroke-linecap="round"/>
-      <g><circle cx="98" cy="248" r="20" fill="#ff6a13"/><circle cx="98" cy="248" r="12" fill="#fff"/><circle cx="450" cy="248" r="20" fill="#ff6a13"/><circle cx="450" cy="248" r="12" fill="#fff"/><circle cx="98" cy="384" r="20" fill="#ff6a13"/><circle cx="98" cy="384" r="12" fill="#fff"/><circle cx="450" cy="384" r="20" fill="#ff6a13"/><circle cx="450" cy="384" r="12" fill="#fff"/></g>
-      <circle cx="152" cy="592" r="43" fill="#2b0f45" stroke="#a98be0" stroke-width="6"/>
-      <circle cx="392" cy="592" r="43" fill="#2b0f45" stroke="#ffd84a" stroke-width="6"/>
-      <path id="way" d="M540 652V300C540 110 450 88 306 88C250 88 225 104 225 140V222C225 254 330 238 330 270V358C330 390 215 374 215 406V494C215 552 392 512 392 590" fill="none" stroke="#ffd84a" stroke-width="7" stroke-linecap="round"/>
-      <g fill="#fff"><rect x="58" y="134" width="426" height="90" rx="14"/><rect x="58" y="270" width="426" height="90" rx="14"/><rect x="58" y="406" width="426" height="90" rx="14"/></g>
-      <text x="80" y="169">Did his own party turn on him?</text><text x="80" y="305">Is he running again?</text><text x="80" y="441">Lost 10 or more House seats?</text>
-      <g class="lamp on" data-at=".5"><rect x="78" y="181" width="58" height="33" rx="9" fill="#ffd84a"/><text class="a" x="91" y="205">No</text></g>
-      <g class="lamp on" data-at=".66"><rect x="78" y="317" width="292" height="33" rx="9" fill="#ffd84a"/><text class="a" x="91" y="341">No, so no second chance</text></g>
-      <g class="lamp on" data-at=".83"><rect x="78" y="453" width="104" height="33" rx="9" fill="#ffd84a"/><text class="a" x="91" y="477">Yes, {{lost}}</text></g>
-      <text class="p" x="152" y="668">Republicans</text><text class="p" x="152" y="694">keep it</text><text class="p" x="392" y="668">Republicans</text><text class="p" x="392" y="694">lose it</text>
-      <g stroke-linecap="round" stroke-width="19" stroke="#fff"><path d="M212 717l44 17M336 717l-44 17"/></g><g fill="#ff6a13"><circle cx="212" cy="717" r="6"/><circle cx="336" cy="717" r="6"/></g>
-      <path d="M528 700h24l-24 9h24l-24 9h24l-24 9h24" fill="none" stroke="#c9cfda" stroke-width="4" stroke-linejoin="round"/><rect x="525" y="682" width="30" height="13" rx="4" fill="#eef1f6"/>
-      <g id="ball" transform="translate(392 590)"><circle r="31" fill="url(#steel)"/><text class="a" text-anchor="middle" y="7" style="font-size:21px">2028</text></g>
-    </svg>
+    <div class="table" id="table">
+      <svg viewBox="0 0 600 942" aria-hidden="true">
+        <defs><radialGradient id="steel" cx=".34" cy=".28" r=".85"><stop offset="0" stop-color="#fff"/><stop offset=".45" stop-color="#dfe4ec"/><stop offset="1" stop-color="#8f99aa"/></radialGradient></defs>
+        <path d="M12 940V294C12 128 128 12 300 12s288 116 288 282v646z" fill="var(--edge)"/>
+        <path d="M34 920V296C34 140 142 34 300 34s266 106 266 262v624z" fill="#5b2bb0"/>
+        <path d="M566 920V296C566 214 536 146 486 100l-1 0c24 54 31 130 31 210v610z" fill="#4a2194"/>
+        <path d="M92 146C138 84 220 56 300 56c44 0 86 8 124 24" fill="none" stroke="#ffd84a" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 37"/>
+        <path d="M514 914V340" stroke="#2b0f45" stroke-width="10" stroke-linecap="round"/>
+        <g fill="none" stroke="#7a50c6" stroke-width="9" stroke-linecap="round">{{tracks}}</g>
+        <circle class="pocket{{pocket_lose}}" cx="168" cy="768" r="42"/><circle class="pocket{{pocket_keep}}" cx="404" cy="768" r="42"/>
+        <path id="lit" d="{{lit}}" fill="none" stroke="#ffd84a" stroke-width="8" stroke-linecap="round"/>
+        <g><circle cx="286" cy="790" r="20" fill="#ff6a13"/><circle cx="286" cy="790" r="12" fill="#fff"/></g>
+        <g stroke-linecap="round" stroke-width="18" stroke="#fff"><path d="M246 893l30 11M326 893l-30 11"/></g><g fill="#ff6a13"><circle cx="246" cy="893" r="6"/><circle cx="326" cy="893" r="6"/></g>
+        <path d="M528 862h24l-24 9h24l-24 9h24l-24 9h24" fill="none" stroke="#c9cfda" stroke-width="4" stroke-linejoin="round"/><rect x="525" y="842" width="30" height="14" rx="4" fill="#eef1f6"/>
+        <g id="ball" transform="translate({{ball_at}})"><circle r="29" fill="url(#steel)"/><text text-anchor="middle" y="7">2028</text></g>
+      </svg>
+      <p class="sign">{{sign}}</p>
+      {{panels}}
+      {{slots}}
+    </div>
+    <div class="pick">
+      <button id="launch" class="push" type="button">Launch the 2028 ball</button>
+      <p>Or try an older election:</p>
+      <ul class="balls">{{balls}}</ul>
+      <p id="told" role="status">The one marked × is the one the rule got wrong.</p>
+    </div>
   </div>
 </header>
 
 <main>
 <style>
-.ask{padding-top:26px;margin-top:26px;border-top:2px solid var(--rule)}.ask h3{font-size:23px;line-height:1.25;max-width:44rem}
-.lane{display:grid;grid-template-columns:4.4rem minmax(0,1fr) 10.5rem;gap:12px clamp(14px,2.4vw,32px);align-items:start;margin-top:20px}
-.yn{justify-self:start;padding:3px 14px;border-radius:9px;background:var(--sun);color:#2b0f45;font-weight:700;font-size:20px;line-height:1.5;margin-top:7px}
-.lane .out{font-size:19px;line-height:1.3;font-weight:600}.lane .out b{display:block;font:400 31px/1.1 Shrikhand,Georgia,serif}
-.balls{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;padding:0;list-style:none}
-.ball{position:relative;width:47px;height:47px;padding:0;border:0;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff,#dfe4ec 45%,#939db0);color:#2b0f45;font:700 15px/47px Jost,Futura,sans-serif;cursor:pointer}
-.ball.miss::after{content:"\00d7";position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;background:var(--hot);color:#2b0f45;font:700 20px/21px Jost,Futura,sans-serif;text-align:center;box-shadow:0 0 0 2px var(--paper)}
-.ball[aria-pressed=true]{outline:4px solid var(--hot);outline-offset:2px}
-.ball.next{width:63px;height:63px;margin:-8px 0;font-size:18px;line-height:63px;background:radial-gradient(circle at 34% 28%,#fff6cf,#ffd84a 45%,#f2a100)}
-.tell{font-size:16px;line-height:1.45;min-height:1.45em}
-@media(max-width:760px){.lane{grid-template-columns:auto minmax(0,1fr);align-items:center}.lane>div{grid-column:1/-1;grid-row:2}.yn{margin:0}.lane .out b{display:inline;font-size:26px;margin-right:6px}.ask h3{font-size:21px}}
+.steps{margin:30px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps>li{display:grid;grid-template-columns:clamp(2.3rem,6vw,4.6rem) minmax(0,1fr);gap:0 clamp(12px,2vw,26px);padding:28px 0;border-top:2px solid var(--rule);counter-increment:s}
+.steps>li::before{content:counter(s);font:400 clamp(44px,5.4vw,64px)/.95 Shrikhand,Georgia,serif;color:var(--stay)}
+.steps h3{font-size:clamp(21px,2.1vw,25px);line-height:1.25}.steps h3+p{margin-top:6px}
+.two-ways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(28px,5vw,72px)}
+.ends{margin-top:16px;display:grid;gap:10px clamp(28px,5vw,72px)}.ends p{display:grid;grid-template-columns:5.1rem minmax(0,1fr);gap:0 14px;align-items:baseline}.ends .tag{justify-self:start;font-size:19px}
+@media(min-width:761px){.wide{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.two-ways{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="paper"><div class="wrap">
-  <h2>Where every election since 1836 landed</h2>
-  <p class="lead">Each ball is an election. The ones marked × are the ones the rule got wrong. Tap a ball to see why it landed there.</p>
-  <div id="lands">{{lanes}}</div>
+  <h2>How it works</h2>
+  <p class="lead">It asks one thing: will the party in the White House keep it? The questions go in order, and they don't add up to a score. One bad answer, and that party loses.</p>
+  <ol class="steps">
+    <li><div>
+      <h3>Did the president's own party try to replace him?</h3>
+      <p>That means he quit under pressure from his party, or over a third of its delegates backed someone else.</p>
+      <div class="ends wide"><p>{{yes_bad}}<span>They lose, and it stops there. It's happened {{replaced_n}} times since {{since}}, and they lost all {{replaced_n}}.</span></p><p>{{no_good}}<span>On to the next question.</span></p></div>
+    </div></li>
+    <li><div>
+      <h3>Is he running again?</h3>
+      <p>Neither answer is good or bad. It only picks the last question.</p>
+      <div class="ends wide"><p>{{yes_next}}<span>The economy decides.</span></p><p>{{no_next}}<span>The midterm decides.</span></p></div>
+    </div></li>
+    <li><div class="two-ways">
+      <div>
+        <h3>If he's running: are people over {{richer}}% richer than at the midterm?</h3>
+        <p>Richer means the country makes more per person, after inflation.</p>
+        <div class="ends"><p>{{yes_good}}<span>They stay. That's been right {{rich}} times.</span></p><p>{{no_bad}}<span>They lose. Right {{flat}} times.</span></p></div>
+      </div>
+      <div>
+        <h3>If he isn't: did his party lose {{line}} or more House seats in the midterm?</h3>
+        <p>The midterm is the election halfway through his term.</p>
+        <div class="ends"><p>{{yes_bad}}<span>They lose. That's been right {{beaten}} times.</span></p><p>{{no_good}}<span>They stay. Right {{fine}} times.</span></p></div>
+      </div>
+    </div></li>
+  </ol>
 </div></section>
 
 <style>
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,60px);margin-top:30px}
-.three b{display:block;font:400 clamp(38px,4.6vw,54px)/1.05 Shrikhand,Georgia,serif;color:var(--sun);margin-bottom:10px}
-@media(max-width:760px){.three{grid-template-columns:minmax(0,1fr)}}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(28px,6vw,90px);margin-top:28px}.pair p{font-size:19px;line-height:1.4;max-width:34ch}
+.big{display:block;font:400 clamp(46px,6vw,74px)/1.05 Shrikhand,Georgia,serif;margin-bottom:8px}
+@media(max-width:560px){.pair{grid-template-columns:minmax(0,1fr)}}
 </style>
+<section class="sunny"><div class="wrap">
+  <h2>Why it's called Second Chance</h2>
+  <p class="lead">A president who runs again can win people back after a bad midterm. Since {{since}}, the next nominee from his party never has.</p>
+  <div class="pair">
+    <p><b class="big">{{again}}</b>presidents won another term after losing {{line}} or more House seats, when their party stood by them.</p>
+    <p><b class="big">{{new}}</b>new nominees from their party won in the same spot.</p>
+  </div>
+</div></section>
+
 <section class="plum"><div class="wrap">
   <h2>How often it's right</h2>
-  <div class="three">
-    <p><b>{{new}}</b>since 1952. The miss is 2000, when Al Gore won the popular vote but lost Florida, and the White House, by 537 votes. Allan Lichtman's 13 Keys get {{lichtman}} of the same 19.</p>
-    <p><b>{{all}}</b>since 1836. The other misses are {{old_misses}}.</p>
-    <p><b>{{strict}}</b>on a harder test, where the lines for each election since 1952 are set using only the elections before it. That's the better guess at how it does from here.</p>
-  </div>
-</div></section>
-
-<style>
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(28px,6vw,90px)}.two p+p{margin-top:12px}
-@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="sunny"><div class="wrap two">
-  <div>
-    <h2>What could change the call</h2>
-    <p>The midterm is over, so this answer won't move with the news. It changes only if a sitting president ends up on the ballot, for example if the vice president takes over before the election and runs.</p>
-    <p>Then the economy would decide. The country would have to be more than 2% richer per person in 2028 than in 2026. <span id="live">The first number comes out in 2027.</span></p>
-  </div>
-  <div>
-    <h2>What to keep in mind</h2>
-    <p>These questions were picked in December 2026, when every past result was already known. 2028 is their first real test.</p>
-    <p>{{Like_all}} similar elections isn't many. {{Like_lost}} of {{like_all_w}} would be {{raw}}%, and we pull it a little toward even, to {{pct}}%.</p>
-  </div>
+  <p class="lead"><b class="big" style="color:var(--sun)">{{right}}</b>Looking back, that's every election since {{since}} but one. The miss is {{missed}}, when {{miss}}.</p>
+  <p style="margin-top:26px"><a class="push" href="methodology.html">See the full methodology</a></p>
 </div></section>
 </main>
 
 {{footer}}
 
+<script type="application/json" id="games">{{games}}</script>
 <script>
 {
-const $=s=>document.querySelector(s);
-// tap a ball: say what happened that year
-const L=$('#lands');
-L.addEventListener('click',e=>{const b=e.target.closest('.ball');if(!b)return;const lane=b.closest('.lane'),t=lane.querySelector('.tell'),on=b.getAttribute('aria-pressed')==='true';
-  L.querySelectorAll('[aria-pressed=true]').forEach(x=>{x.setAttribute('aria-pressed','false');const o=x.closest('.lane').querySelector('.tell');o.textContent=o.dataset.rest});
-  if(!on){b.setAttribute('aria-pressed','true');t.textContent=b.dataset.tell}});
-// launch: roll the ball down the path and light each answer as it passes
-const T=$('#table'),way=$('#way'),ball=$('#ball'),go=$('#launch'),lamps=[...T.querySelectorAll('.lamp')],len=way.getTotalLength(),calm=matchMedia('(prefers-reduced-motion:reduce)');
+const $=s=>document.querySelector(s),T=$('#table'),all=s=>[...T.querySelectorAll(s)],G=JSON.parse($('#games').textContent),sign=$('.sign'),C=all('.c'),S=all('.slot'),P=all('.pocket'),lit=$('#lit'),ball=$('#ball'),told=$('#told'),older=[...document.querySelectorAll('.ball')],calm=matchMedia('(prefers-reduced-motion:reduce)');
 let run=0;
-const at=k=>{const p=way.getPointAtLength(len*k);ball.setAttribute('transform',`translate(${p.x} ${p.y})`);lamps.forEach(l=>l.classList.toggle('on',k>=+l.dataset.at))};
-go.addEventListener('click',()=>{cancelAnimationFrame(run);if(calm.matches){at(1);return}
-  T.classList.add('play');T.scrollIntoView({behavior:'smooth',block:'nearest'});let t0;
-  const step=t=>{t0??=t;const s=Math.min(1,(t-t0)/3600),k=s<.22?.46*Math.sin(s/.22*Math.PI/2):.46+.54*((s-.22)/.78)**1.15;at(k);if(s<1)run=requestAnimationFrame(step);else T.classList.remove('play')};
-  run=requestAnimationFrame(step)});
-// growth since the midterm year, only for the case where a sitting president runs
-fetch('https://raw.githubusercontent.com/KA82205/two-pillars/main/data/output.csv').then(r=>r.ok?r.text():'').then(c=>{
-  const q=c.trim().split('\n').slice(1).map(l=>l.split(',')).filter(a=>/^\d{4}Q[1-4]$/.test(a[0])&&+a[1]>0),base=q.filter(a=>a[0].startsWith('2026')),z=q.at(-1);
-  if(base.length<4||!z||z[0]<'2027')return;
-  const b=base.reduce((s,a)=>s+ +a[1],0)/4,g=100*(z[1]/b-1),w=['first','second','third','fourth'][z[0][5]-1];
-  $('#live').textContent=`In the ${w} quarter of ${z[0].slice(0,4)} it was ${Math.abs(g).toFixed(1)}% ${g<0?'poorer':'richer'}.`}).catch(()=>{});
+// Rolls one election's ball down its own way through the table. Each question lights up as the ball goes through it.
+function roll(y){
+  cancelAnimationFrame(run);
+  const g=G.years[y],end=G.keeps[g.way],asked=G.asked[g.way],at=[262,410,590,590];
+  sign.textContent=g.top;C.forEach((c,i)=>{c.innerHTML=g.c[i];c.classList.remove('on')});S.forEach((s,i)=>{s.innerHTML=g.s[i];s.classList.remove('on')});P.forEach(p=>p.classList.remove('on'));
+  lit.setAttribute('d',G.ways[g.way]);ball.querySelector('text').textContent=y;told.textContent='';older.forEach(b=>b.setAttribute('aria-pressed',b.dataset.y===String(y)));
+  const len=lit.getTotalLength(),point=k=>lit.getPointAtLength(len*k);
+  // how far along the ball reaches each question: after it has been over the top
+  let top=0;for(let k=0;k<1;k+=.01)if(point(k).y<point(top).y)top=k;
+  const when=asked.map(i=>{let k=top;while(k<1&&point(k).y<at[i])k+=.005;return k});
+  const put=k=>{const p=point(k);ball.setAttribute('transform',`translate(${p.x} ${p.y})`);asked.forEach((i,n)=>C[i].classList.toggle('on',k>=when[n]))};
+  const done=()=>{put(1);P[end].classList.add('on');S[end].classList.add('on');told.textContent=g.told};
+  if(calm.matches)return done();
+  T.scrollIntoView({behavior:'smooth',block:'nearest'});
+  let t0;const long=y==2028?3600:2600,step=t=>{t0??=t;const s=Math.min(1,(t-t0)/long);put(s<.22?top*Math.sin(s/.22*Math.PI/2):top+(1-top)*((s-.22)/.78)**1.1);if(s<1)run=requestAnimationFrame(step);else done()};
+  run=requestAnimationFrame(step);
+}
+$('#launch').addEventListener('click',()=>roll(2028));
+$('.balls').addEventListener('click',e=>{const b=e.target.closest('.ball');if(b)roll(+b.dataset.y)});
 }
 </script>
 </body>
